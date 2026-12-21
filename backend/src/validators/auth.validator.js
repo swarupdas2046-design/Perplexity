@@ -43,3 +43,21 @@ export const registerValidator = [
       "Password must contain at least one lowercase letter, one uppercase letter, one number, and one symbol",
     ),
 ];
+
+export const loginValidator = [
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .bail()
+    .isEmail()
+    .withMessage("Invalid email address")
+    .normalizeEmail(),
+
+  body("password")
+    .notEmpty()
+    .withMessage("Password is required")
+    .bail()
+    .isString()
+    .withMessage("Password must be a string"),
+];
