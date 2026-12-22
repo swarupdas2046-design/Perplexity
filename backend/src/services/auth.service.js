@@ -166,11 +166,8 @@ export const registerUser = async ({ username, email, password }) => {
         { expiresIn: "24h" },
     );
 
-    const baseUrl =
-        process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 3000}`;
-    const verificationLink = `${baseUrl}/api/auth/verify-email?token=${encodeURIComponent(
-        emailVerificationToken,
-    )}`;
+    const baseUrl = process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 3000}`;
+    const verificationLink = `${baseUrl}/api/auth/verify-email?token=${encodeURIComponent(emailVerificationToken,)}`;
 
     // Step 4: Send the onboarding welcome email with verification link via SMTP (email.service.js)
     // Wrapped in try/catch so a temporary SMTP failure does not break an already-saved registration.
