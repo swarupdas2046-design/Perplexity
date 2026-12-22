@@ -2,9 +2,12 @@ import 'dotenv/config';
 
 import app from './src/app.js';
 import connectDb from './src/config/connectDb.js';
+import testAi from './src/services/ai.service.js';
 
 
 const PORT = Number(process.env.PORT) || 3000;
+
+testAi()
 
 async function startServer() {
     await connectDb();
