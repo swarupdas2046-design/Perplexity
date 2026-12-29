@@ -270,6 +270,52 @@ export const verifyEmail = async ({ token }) => {
     };
 };
 
+export const resendEmail = async ({ email }) => {
+    // Step 1: Find the user in MongoDB by email
+    const user = await userModel.findOne({ email });
+    if (!user) {
+        throw new ApiError(404, "User not found");
+    }
+
+    // Step 2: Prevent resending if the email is already verified
+    if (user.verified) {
+        throw new ApiError(400, "Email is already verified");
+    }
+
+    // Step 3: Generate a new signed email verification token and construct the verification URL
+    if (!process.env.EMAIL_VERIFY_SECRET) {
+        throw new ApiError(500, "EMAIL_VERIFY_SECRET is not configured");
+    }
+
+    const emailVerificationToken = jwt.sign(
+        { userId: user._id, email: user.email },
+        process.env.EMAIL_VERIFY_SECRET,
+        { expiresIn: "24h" },
+    );
+
+    const baseUrl = process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 3000}`;
+    const verificationLink = `${baseUrl}/api/auth/verify-email?token=${encodeURIComponent(emailVerificationToken,)}`;
+
+    // Step 4: Send the verification email via SMTP (email.service.js)
+    try {
+        await sendEmail(
+            user.email,
+            "Verify Your Email Address — Perplexity",
+            buildWelcomeEmailHtml(user.username, verificationLink),
+        );
+    } catch (emailError) {
+        console.error("Resend verification email failed:", emailError.message);
+        throw new ApiError(500, "Failed to send verification email. Please try again later.");
+    }
+
+    // Step 5: Return confirmation (without exposing password)
+    return {
+        email: user.email,
+        emailSent: true,
+    };
+
+}
+
 /**
  * Handles the business logic for logging in an existing user.
  *
