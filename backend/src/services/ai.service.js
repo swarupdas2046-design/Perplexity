@@ -1,7 +1,7 @@
 import { ChatGoogle } from "@langchain/google/node";
 
 const model = new ChatGoogle({
-  model: "gemini-4-hydrogen",
+  model: "gemini-3.5-flash-lite",
   apiKey: process.env.GOOGLE_API_KEY,
 });
 
@@ -13,5 +13,8 @@ const testAi = async () => {
 //     console.log(chunk.text);
 //   }
 };
+
+
+
 
 export default testAi;

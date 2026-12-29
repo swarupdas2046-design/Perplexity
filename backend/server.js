@@ -7,7 +7,9 @@ import testAi from './src/services/ai.service.js';
 
 const PORT = Number(process.env.PORT) || 3000;
 
-testAi()
+// testAi().catch((error) => {
+//     console.error('AI request failed:', error?.message || error);
+// });
 
 async function startServer() {
     await connectDb();
