@@ -61,3 +61,14 @@ export const loginValidator = [
     .isString()
     .withMessage("Password must be a string"),
 ];
+
+export const resendEmailValidator = [
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("Email is required")
+    .bail()
+    .isEmail()
+    .withMessage("Invalid email address")
+    .normalizeEmail()
+];
