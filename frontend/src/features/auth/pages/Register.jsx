@@ -1,8 +1,8 @@
-import { useForm } from 'react-hook-form';
-import { Link } from 'react-router';
-import AuthLayout from '../components/AuthLayout';
-import PasswordInput from '../components/PasswordInput';
-import SocialAuthButtons from '../components/SocialAuthButtons';
+import { useForm } from "react-hook-form";
+import { Link } from "react-router";
+import AuthLayout from "../components/AuthLayout";
+import PasswordInput from "../components/PasswordInput";
+import SocialAuthButtons from "../components/SocialAuthButtons";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -13,20 +13,19 @@ const Register = () => {
     getValues,
     formState: { errors, isSubmitting },
   } = useForm({
-    mode: 'onTouched',
+    mode: "onTouched",
     defaultValues: {
-      fullName: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
+      fullName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
       acceptTerms: false,
     },
   });
 
   // Frontend-only validation handler; wire backend register API here in a later step.
   const onSubmit = (data) => {
-    console.log("Form Data:--->",data);
-    
+    console.log("Form Data:--->", data);
   };
 
   return (
@@ -50,18 +49,18 @@ const Register = () => {
             autoComplete="name"
             aria-invalid={Boolean(errors.fullName)}
             aria-describedby={
-              errors.fullName ? 'register-fullname-error' : undefined
+              errors.fullName ? "register-fullname-error" : undefined
             }
             className={`h-11 w-full rounded-lg border bg-[#181B20] px-3.5 text-sm text-[#F4F4F5] placeholder-[#71717A] transition-colors duration-150 focus:outline-none focus:ring-2 ${
               errors.fullName
-                ? 'border-red-500/70 focus:border-red-400 focus:ring-red-500/20'
-                : 'border-[#292D34] hover:border-[#3A404A] focus:border-[#20B8CD] focus:ring-[#20B8CD]/25'
+                ? "border-red-500/70 focus:border-red-400 focus:ring-red-500/20"
+                : "border-[#292D34] hover:border-[#3A404A] focus:border-[#20B8CD] focus:ring-[#20B8CD]/25"
             }`}
-            {...register('fullName', {
-              required: 'Full name is required',
+            {...register("fullName", {
+              required: "Full name is required",
               validate: (value) =>
                 value.trim().length >= 2 ||
-                'Full name must be at least 2 characters',
+                "Full name must be at least 2 characters",
             })}
           />
           {errors.fullName && (
@@ -89,17 +88,17 @@ const Register = () => {
             placeholder="you@example.com"
             autoComplete="email"
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'register-email-error' : undefined}
+            aria-describedby={errors.email ? "register-email-error" : undefined}
             className={`h-11 w-full rounded-lg border bg-[#181B20] px-3.5 text-sm text-[#F4F4F5] placeholder-[#71717A] transition-colors duration-150 focus:outline-none focus:ring-2 ${
               errors.email
-                ? 'border-red-500/70 focus:border-red-400 focus:ring-red-500/20'
-                : 'border-[#292D34] hover:border-[#3A404A] focus:border-[#20B8CD] focus:ring-[#20B8CD]/25'
+                ? "border-red-500/70 focus:border-red-400 focus:ring-red-500/20"
+                : "border-[#292D34] hover:border-[#3A404A] focus:border-[#20B8CD] focus:ring-[#20B8CD]/25"
             }`}
-            {...register('email', {
-              required: 'Email address is required',
+            {...register("email", {
+              required: "Email address is required",
               pattern: {
                 value: EMAIL_PATTERN,
-                message: 'Please enter a valid email address',
+                message: "Please enter a valid email address",
               },
             })}
           />
@@ -121,11 +120,11 @@ const Register = () => {
           placeholder="Create a strong password"
           autoComplete="new-password"
           error={errors.password}
-          registration={register('password', {
-            required: 'Password is required',
+          registration={register("password", {
+            required: "Password is required",
             minLength: {
               value: 8,
-              message: 'Password must be at least 8 characters long',
+              message: "Password must be at least 8 characters long",
             },
           })}
         />
@@ -137,10 +136,10 @@ const Register = () => {
           placeholder="Confirm your password"
           autoComplete="new-password"
           error={errors.confirmPassword}
-          registration={register('confirmPassword', {
-            required: 'Please confirm your password',
+          registration={register("confirmPassword", {
+            required: "Please confirm your password",
             validate: (value) =>
-              value === getValues('password') || 'Passwords do not match',
+              value === getValues("password") || "Passwords do not match",
           })}
         />
 
@@ -155,20 +154,20 @@ const Register = () => {
               type="checkbox"
               aria-invalid={Boolean(errors.acceptTerms)}
               aria-describedby={
-                errors.acceptTerms ? 'register-terms-error' : undefined
+                errors.acceptTerms ? "register-terms-error" : undefined
               }
               className="mt-0.5 h-4 w-4 shrink-0 rounded border border-[#292D34] bg-[#181B20] accent-[#20B8CD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20B8CD]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111318] cursor-pointer"
-              {...register('acceptTerms', {
+              {...register("acceptTerms", {
                 required:
-                  'You must accept the Terms of Service and Privacy Policy',
+                  "You must accept the Terms of Service and Privacy Policy",
               })}
             />
             <span>
-              I agree to the{' '}
+              I agree to the{" "}
               <span className="font-medium text-[#F4F4F5] underline decoration-[#292D34] underline-offset-2">
                 Terms of Service
-              </span>{' '}
-              and{' '}
+              </span>{" "}
+              and{" "}
               <span className="font-medium text-[#F4F4F5] underline decoration-[#292D34] underline-offset-2">
                 Privacy Policy
               </span>
@@ -199,7 +198,7 @@ const Register = () => {
       <SocialAuthButtons dividerText="OR SIGN UP WITH" />
 
       <p className="mt-7 text-center text-sm text-[#A1A1AA]">
-        Already have an account?{' '}
+        Already have an account?{" "}
         <Link
           to="/"
           className="font-medium text-[#20B8CD] transition-colors duration-150 hover:text-[#4AD2E3] focus-visible:outline-none focus-visible:underline"
