@@ -15,7 +15,7 @@ const Register = () => {
   } = useForm({
     mode: "onTouched",
     defaultValues: {
-      fullName: "",
+      username: "",
       email: "",
       password: "",
       confirmPassword: "",
@@ -37,39 +37,39 @@ const Register = () => {
         {/* Full Name */}
         <div>
           <label
-            htmlFor="register-fullname"
+            htmlFor="register-username"
             className="mb-1.5 block text-sm font-medium text-[#F4F4F5]"
           >
             Full Name
           </label>
           <input
-            id="register-fullname"
+            id="register-username"
             type="text"
-            placeholder="Enter your full name"
+            placeholder="Enter your user name"
             autoComplete="name"
-            aria-invalid={Boolean(errors.fullName)}
+            aria-invalid={Boolean(errors.username)}
             aria-describedby={
-              errors.fullName ? "register-fullname-error" : undefined
+              errors.username ? "register-username-error" : undefined
             }
             className={`h-11 w-full rounded-lg border bg-[#181B20] px-3.5 text-sm text-[#F4F4F5] placeholder-[#71717A] transition-colors duration-150 focus:outline-none focus:ring-2 ${
               errors.fullName
                 ? "border-red-500/70 focus:border-red-400 focus:ring-red-500/20"
                 : "border-[#292D34] hover:border-[#3A404A] focus:border-[#20B8CD] focus:ring-[#20B8CD]/25"
             }`}
-            {...register("fullName", {
-              required: "Full name is required",
+            {...register("username", {
+              required: "user name is required",
               validate: (value) =>
                 value.trim().length >= 2 ||
                 "Full name must be at least 2 characters",
             })}
           />
-          {errors.fullName && (
+          {errors.username && (
             <p
-              id="register-fullname-error"
+              id="register-username-error"
               role="alert"
               className="mt-1.5 text-xs text-red-400"
             >
-              {errors.fullName.message}
+              {errors.username.message}
             </p>
           )}
         </div>
