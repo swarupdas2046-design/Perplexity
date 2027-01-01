@@ -17,12 +17,14 @@
     "@langchain/google": "^0.2.22",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
     "langchain": "^1.6.13",
     "mongoose": "^9.13.6",
+    "morgan": "^1.12.1",
     "nodemailer": "^10.6.8"
   }
 }
