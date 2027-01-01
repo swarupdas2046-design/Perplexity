@@ -1,28 +1,34 @@
-import { useForm } from 'react-hook-form';
-import { Link } from 'react-router';
-import AuthLayout from '../components/AuthLayout';
-import PasswordInput from '../components/PasswordInput';
-import SocialAuthButtons from '../components/SocialAuthButtons';
+import { useForm } from "react-hook-form";
+import { Link } from "react-router";
+import AuthLayout from "../components/AuthLayout";
+import PasswordInput from "../components/PasswordInput";
+import SocialAuthButtons from "../components/SocialAuthButtons";
+import useAuth from "../hooks/useAuth";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Login = () => {
+  const { handleLogin } = useAuth();
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm({
-    mode: 'onTouched',
+    mode: "onTouched",
     defaultValues: {
-      email: '',
-      password: '',
+      email: "",
+      password: "",
       rememberMe: false,
     },
   });
 
   // Frontend-only validation handler; wire backend login API here in a later step.
-  const onSubmit = (data) => {
-    console.log("Form Data:--->",data);
+  const onSubmit = async(data) => {
+    console.log("Form Data:--->", data);
+    await handleLogin({
+      email: data.email,
+      password: data.password,
+    });
   };
 
   return (
@@ -45,17 +51,17 @@ const Login = () => {
             placeholder="you@example.com"
             autoComplete="email"
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? 'login-email-error' : undefined}
+            aria-describedby={errors.email ? "login-email-error" : undefined}
             className={`h-11 w-full rounded-lg border bg-[#181B20] px-3.5 text-sm text-[#F4F4F5] placeholder-[#71717A] transition-colors duration-150 focus:outline-none focus:ring-2 ${
               errors.email
-                ? 'border-red-500/70 focus:border-red-400 focus:ring-red-500/20'
-                : 'border-[#292D34] hover:border-[#3A404A] focus:border-[#20B8CD] focus:ring-[#20B8CD]/25'
+                ? "border-red-500/70 focus:border-red-400 focus:ring-red-500/20"
+                : "border-[#292D34] hover:border-[#3A404A] focus:border-[#20B8CD] focus:ring-[#20B8CD]/25"
             }`}
-            {...register('email', {
-              required: 'Email address is required',
+            {...register("email", {
+              required: "Email address is required",
               pattern: {
                 value: EMAIL_PATTERN,
-                message: 'Please enter a valid email address',
+                message: "Please enter a valid email address",
               },
             })}
           />
@@ -77,8 +83,8 @@ const Login = () => {
           placeholder="Enter your password"
           autoComplete="current-password"
           error={errors.password}
-          registration={register('password', {
-            required: 'Password is required',
+          registration={register("password", {
+            required: "Password is required",
           })}
         />
 
@@ -92,7 +98,7 @@ const Login = () => {
               id="login-remember"
               type="checkbox"
               className="h-4 w-4 rounded border border-[#292D34] bg-[#181B20] accent-[#20B8CD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#20B8CD]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111318] cursor-pointer"
-              {...register('rememberMe')}
+              {...register("rememberMe")}
             />
             <span>Remember me</span>
           </label>
@@ -118,7 +124,7 @@ const Login = () => {
       <SocialAuthButtons dividerText="OR CONTINUE WITH" />
 
       <p className="mt-7 text-center text-sm text-[#A1A1AA]">
-        Don&apos;t have an account?{' '}
+        Don&apos;t have an account?{" "}
         <Link
           to="/register"
           className="font-medium text-[#20B8CD] transition-colors duration-150 hover:text-[#4AD2E3] focus-visible:outline-none focus-visible:underline"

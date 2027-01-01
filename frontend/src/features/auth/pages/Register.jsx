@@ -3,10 +3,12 @@ import { Link } from "react-router";
 import AuthLayout from "../components/AuthLayout";
 import PasswordInput from "../components/PasswordInput";
 import SocialAuthButtons from "../components/SocialAuthButtons";
+import useAuth from "../hooks/useAuth";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Register = () => {
+  const { handleRegister } = useAuth();
   const {
     register,
     handleSubmit,
@@ -24,8 +26,14 @@ const Register = () => {
   });
 
   // Frontend-only validation handler; wire backend register API here in a later step.
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     console.log("Form Data:--->", data);
+    const { username, email, confirmPassword } = data;
+    await handleRegister({
+      username,
+      email,
+      password: confirmPassword,
+    });
   };
 
   return (
