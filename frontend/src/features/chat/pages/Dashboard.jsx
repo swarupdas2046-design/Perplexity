@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Plus,
   Search,
@@ -17,8 +17,14 @@ import {
   Clock3,
   Command,
 } from "lucide-react";
+import useChat from "../hooks/useChat";
 
 const Dashboard = () => {
+  const {initializeSocketServer} = useChat()
+  useEffect(()=>{
+    initializeSocketServer()
+  },[])
+
   const [prompt, setPrompt] = useState("");
 
   const suggestions = [
